@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Application Acknowledgment - Hostel Admission Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1><i class="fas fa-building"></i> HostelAdmit</h1>
+                <p>2025-26 Admission Portal</p>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="rooms.html"><i class="fas fa-bed"></i> Rooms</a></li>
+                    <li><a href="application.html"><i class="fas fa-file-signature"></i> Apply</a></li>
+                    <li><a href="status.html"><i class="fas fa-tasks"></i> Status</a></li>
+                    <li><a href="login.html" id="navLoginBtn"><i class="fas fa-user-circle"></i> Login</a></li>
+                    <li>
+                        <button class="theme-toggle-btn" onclick="toggleTheme()" title="Toggle Dark/Light Mode">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Acknowledgment Content -->
+    <section class="dashboard">
+        <div class="container">
+            <div class="status-container">
+                <div style="text-align: center; margin-bottom: 30px;">
+                    <i class="fas fa-check-circle" style="font-size: 3.5rem; color: #10b981; margin-bottom: 15px;"></i>
+                    <h2>Application Submitted Successfully!</h2>
+                    <p style="color: var(--text-secondary);">Thank you for applying for hostel accommodation for 2025-26.</p>
+                </div>
+
+                <!-- Acknowledgment Details -->
+                <div class="application-details" style="display: grid; grid-template-columns: 2fr 1fr; gap: 24px; align-items: center;">
+                    <div>
+                        <h3 style="margin-bottom: 20px;"><i class="fas fa-file-invoice" style="color: var(--primary);"></i> Submission Receipt</h3>
+                        <div class="detail-row">
+                            <div class="detail-label">Application ID:</div>
+                            <div class="detail-value" id="applicationId" style="font-weight: 800; color: var(--primary); font-size: 1.1rem;">APP-2025-00005</div>
+                        </div>
+                        <div class="detail-row">
+                            <div class="detail-label">Submitted On:</div>
+                            <div class="detail-value" id="submittedDate">August 3, 2026</div>
+                        </div>
+                        <div class="detail-row">
+                            <div class="detail-label">Applicant Name:</div>
+                            <div class="detail-value" id="applicantName">-</div>
+                        </div>
+                        <div class="detail-row">
+                            <div class="detail-label">Preferred Room Type:</div>
+                            <div class="detail-value" id="roomType">-</div>
+                        </div>
+                        <div class="detail-row">
+                            <div class="detail-label">Status:</div>
+                            <div class="detail-value">
+                                <span class="badge" style="background: rgba(245, 158, 11, 0.2); color: #f59e0b; padding: 6px 16px; border-radius: var(--radius-full); font-weight: 700; font-size: 0.88rem;">
+                                    <i class="fas fa-hourglass-half"></i> Pending Verification
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Official QR Code Verification Box -->
+                    <div class="pass-qr-box" onclick="verifyQrStatus()" style="background: var(--bg-main); border: 2px dashed var(--border-light); border-radius: var(--radius-lg); padding: 18px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer;" title="Click to verify application status in Status Tracker">
+                        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" style="width: 130px; height: 130px; margin-bottom: 8px;">
+                            <rect width="100" height="100" fill="#ffffff" rx="6"/>
+                            <!-- Position Finder 1: Top Left -->
+                            <path fill="#1e1b4b" d="M6 6h28v28H6zM11 11v18h18V11zm5 5h8v8h-8z"/>
+                            <!-- Position Finder 2: Top Right -->
+                            <path fill="#1e1b4b" d="M66 6h28v28H66zM71 11v18h18V11zm5 5h8v8h-8z"/>
+                            <!-- Position Finder 3: Bottom Left -->
+                            <path fill="#1e1b4b" d="M6 66h28v28H6zM11 71v18h18V71zm5 5h8v8h-8z"/>
+                            <!-- Alignment Pattern -->
+                            <path fill="#4f46e5" d="M72 72h14v14H72zm3 3v8h8v-8zm2.5 2.5h3v3h-3z"/>
+                            <!-- Data Matrix Modules -->
+                            <path fill="#312e81" d="M38 8h6v6h-6zm10 0h6v6h-6zm10 0h4v6h-4zm-20 8h4v6h-4zm12 0h8v6h-8zm-12 8h8v6h-8zm12 0h4v6h-4zm-20 8h4v6h-4zm10 0h8v6h-8zm10 0h8v6h-8zm-30 8h6v4h-6zm8 0h6v4h-6zm14 0h4v4h-4zm8 0h6v4h-6zm10 0h4v4h-4zm-40 6h4v8h-4zm8 0h6v8h-6zm10 0h4v4h-4zm8 0h8v4h-8zm10 0h4v8h-4zm-40 10h6v6h-6zm10 0h4v6h-4zm10 0h6v6h-6zm10 0h4v6h-4zm-20 8h8v6h-8zm12 0h4v6h-4z"/>
+                            <!-- Center Logo Badge Overlay -->
+                            <rect x="42" y="42" width="16" height="16" rx="4" fill="#4f46e5"/>
+                            <text x="50" y="53.5" font-size="9.5" font-weight="900" fill="#ffffff" text-anchor="middle" font-family="sans-serif">H</text>
+                        </svg>
+                        <span style="font-size: 0.78rem; font-weight: 800; color: var(--text-primary); letter-spacing: 0.05em;">DIGITAL RECEIPT QR</span>
+                        <span style="font-size: 0.75rem; color: var(--primary); font-weight: 700;" id="qrAppId">APP-2025-00005</span>
+                        <span style="font-size: 0.7rem; color: #10b981; font-weight: 700; margin-top: 4px; display: inline-flex; align-items: center; gap: 4px;">
+                            <i class="fas fa-search"></i> CLICK TO VERIFY STATUS
+                        </span>
+                    </div>
+                </div>
+
+                <div style="background: rgba(79, 70, 229, 0.06); padding: 22px; border-radius: var(--radius-md); border-left: 4px solid var(--primary); margin: 25px 0;">
+                    <h3 style="margin-bottom: 10px; font-size: 1.05rem; color: var(--text-primary);"><i class="fas fa-info-circle" style="color: var(--primary);"></i> Important Next Steps</h3>
+                    <p style="color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 8px;">1. Keep your Application ID safe for live status tracking and Warden office reference.</p>
+                    <p style="color: var(--text-secondary); font-size: 0.95rem;">2. Application updates and room allotment decisions will be sent to your registered email.</p>
+                </div>
+
+                <div style="display: flex; gap: 16px; margin-top: 25px; flex-wrap: wrap;">
+                    <button class="btn btn-primary" onclick="printAcknowledgment()"><i class="fas fa-print"></i> Print / Download Receipt (PDF)</button>
+                    <button class="btn btn-secondary" onclick="viewStatus()" style="color: var(--text-primary); border-color: var(--border-light);"><i class="fas fa-search-location"></i> Track Application Status</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-building"></i> HostelAdmit</h3>
+                    <p>Providing safe, vibrant, and technology-driven student housing for academic excellence.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="rooms.html">Explore Rooms</a></li>
+                        <li><a href="application.html">Apply Now</a></li>
+                        <li><a href="status.html">Track Application</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Support</h4>
+                    <p><i class="fas fa-envelope"></i> support@hosteladmit.edu</p>
+                    <p><i class="fas fa-phone"></i> +91 98765 43210</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Hostel Admission Portal. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        function populateAcknowledgmentDetails() {
+            const lastApplication = JSON.parse(localStorage.getItem('lastApplication'));
+            if (lastApplication) {
+                const submittedDate = new Date(lastApplication.submitted_at);
+                const formattedDate = submittedDate.toLocaleDateString('en-US', {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                });
+
+                const appIdStr = typeof lastApplication.application_id === 'number' ? `APP-2025-${lastApplication.application_id.toString().padStart(5, '0')}` : lastApplication.application_id;
+
+                document.getElementById('applicationId').textContent = appIdStr;
+                if (document.getElementById('qrAppId')) document.getElementById('qrAppId').textContent = appIdStr;
+                document.getElementById('submittedDate').textContent = formattedDate;
+                document.getElementById('applicantName').textContent = lastApplication.student_name || 'Applicant';
+                document.getElementById('roomType').textContent = lastApplication.room_type || 'Standard Room';
+                localStorage.removeItem('lastApplication');
+            } else {
+                const now = new Date();
+                const formattedDate = now.toLocaleDateString('en-US', {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                });
+
+                const appIdStr = 'APP-2025-' + Math.floor(10000 + Math.random() * 90000);
+                document.getElementById('applicationId').textContent = appIdStr;
+                if (document.getElementById('qrAppId')) document.getElementById('qrAppId').textContent = appIdStr;
+                document.getElementById('submittedDate').textContent = formattedDate;
+                document.getElementById('applicantName').textContent = 'Student Applicant';
+                document.getElementById('roomType').textContent = 'Double Occupancy';
+            }
+        }
+        
+        document.addEventListener('DOMContentLoaded', populateAcknowledgmentDetails);
+        
+        function printAcknowledgment() {
+            window.print();
+        }
+        
+        function viewStatus() {
+            window.location.href = 'status.html';
+        }
+
+        function verifyQrStatus() {
+            const appId = document.getElementById('applicationId') ? document.getElementById('applicationId').textContent.trim() : '';
+            popDownNavigate('status.html?application_id=' + encodeURIComponent(appId));
+        }
+    </script>
+</body>
+</html>

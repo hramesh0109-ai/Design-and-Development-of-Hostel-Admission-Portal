@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hostel Portal Test</title>
+</head>
+<body>
+    <h1>Hostel Portal Test</h1>
+    <p>Testing backend endpoints:</p>
+    
+    <h2>Rooms API</h2>
+    <button onclick="testRooms()">Test Rooms</button>
+    <div id="roomsResult"></div>
+    
+    <h2>Register API</h2>
+    <button onclick="testRegister()">Test Register</button>
+    <div id="registerResult"></div>
+    
+    <h2>Login API</h2>
+    <button onclick="testLogin()">Test Login</button>
+    <div id="loginResult"></div>
+    
+    <script>
+        function testRooms() {
+            fetch('/api/rooms')
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('roomsResult').innerHTML = '<pre>' + JSON.stringify(data, null, 2) + '</pre>';
+                })
+                .catch(error => {
+                    document.getElementById('roomsResult').innerHTML = '<p style="color: red;">Error: ' + error + '</p>';
+                });
+        }
+        
+        function testRegister() {
+            const data = {
+                name: 'Test User',
+                email: 'test@example.com',
+                phone: '1234567890',
+                studentId: 'STU000001',
+                password: 'password123'
+            };
+            
+            fetch('/api/auth/register', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(data)
+            })
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('registerResult').innerHTML = '<pre>' + JSON.stringify(data, null, 2) + '</pre>';
+                })
+                .catch(error => {
+                    document.getElementById('registerResult').innerHTML = '<p style="color: red;">Error: ' + error + '</p>';
+                });
+        }
+        
+        function testLogin() {
+            const data = {
+                email: 'test@example.com',
+                password: 'password123'
+            };
+            
+            fetch('/api/auth/login', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(data)
+            })
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('loginResult').innerHTML = '<pre>' + JSON.stringify(data, null, 2) + '</pre>';
+                })
+                .catch(error => {
+                    document.getElementById('loginResult').innerHTML = '<p style="color: red;">Error: ' + error + '</p>';
+                });
+        }
+    </script>
+</body>
+</html>

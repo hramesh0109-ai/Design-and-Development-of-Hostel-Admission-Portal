@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Status Tracking</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .test-section { margin: 20px 0; padding: 20px; border: 1px solid #ddd; border-radius: 5px; }
+        .input-group { margin: 10px 0; }
+        input { padding: 8px; margin-right: 10px; }
+        button { padding: 8px 15px; background: #007bff; color: white; border: none; border-radius: 3px; cursor: pointer; }
+        button:hover { background: #0056b3; }
+        .result { margin-top: 10px; padding: 10px; background: #f8f9fa; border-radius: 3px; }
+        .error { background: #f8d7da; color: #721c24; }
+        .success { background: #d4edda; color: #155724; }
+    </style>
+</head>
+<body>
+    <h1>Test Application Status Tracking</h1>
+
+    <div class="test-section">
+        <h2>Test API Endpoint</h2>
+        <p>Enter an application ID to test the backend API:</p>
+        <div class="input-group">
+            <input type="text" id="testAppId" placeholder="Enter Application ID (1, 2, or 3)" value="1">
+            <button onclick="testAPI()">Test API</button>
+        </div>
+        <div id="apiResult" class="result"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>Test Frontend Integration</h2>
+        <p>This simulates the status.html page functionality:</p>
+        <div class="input-group">
+            <input type="text" id="frontendAppId" placeholder="Enter Application ID" value="1">
+            <button onclick="testFrontend()">Test Frontend</button>
+        </div>
+        <div id="frontendResult" class="result"></div>
+    </div>
+
+    <script>
+        async function testAPI() {
+            const appId = document.getElementById('testAppId').value.trim();
+            const resultDiv = document.getElementById('apiResult');
+
+            if (!appId) {
+                resultDiv.className = 'result error';
+                resultDiv.textContent = 'Please enter an Application ID';
+                return;
+            }
+
+            try {
+                const response = await fetch(`/api/applications/status?query=${encodeURIComponent(appId)}`);
+                const data = await response.json();
+
+                if (data.error) {
+                    resultDiv.className = 'result error';
+                    resultDiv.textContent = `Error: ${data.error}`;
+                } else {
+                    resultDiv.className = 'result success';
+                    resultDiv.innerHTML = `
+                        <strong>Success!</strong><br>
+                        Application ID: ${appId}<br>
+                        Student: ${data.student_name}<br>
+                        Status: ${data.status}<br>
+                        Room Type: ${data.room_type}<br>
+                        Submitted: ${new Date(data.submitted_at).toLocaleDateString()}
+                    `;
+                }
+            } catch (error) {
+                resultDiv.className = 'result error';
+                resultDiv.textContent = `Network Error: ${error.message}`;
+            }
+        }
+
+        async function testFrontend() {
+            const appId = document.getElementById('frontendAppId').value.trim();
+            const resultDiv = document.getElementById('frontendResult');
+
+            if (!appId) {
+                resultDiv.className = 'result error';
+                resultDiv.textContent = 'Please enter an Application ID';
+                return;
+            }
+
+            // Simulate the trackApplicationStatus function
+            try {
+                const response = await fetch(`/api/applications/status?query=${encodeURIComponent(appId)}`);
+                const data = await response.json();
+
+                if (data.error) {
+                    resultDiv.className = 'result error';
+                    resultDiv.textContent = `Error: ${data.error}`;
+                } else {
+                    // Simulate updating status steps
+                    let statusStep = '';
+                    if (data.status === 'Approved') {
+                        statusStep = 'All steps completed - Application Approved';
+                    } else if (data.status === 'Pending') {
+                        statusStep = 'Step 1: Application Submitted (Active)';
+                    } else {
+                        statusStep = 'Step 3: Under Review (Active)';
+                    }
+
+                    resultDiv.className = 'result success';
+                    resultDiv.innerHTML = `
+                        <strong>Frontend Test Successful!</strong><br>
+                        Application loaded and status steps updated.<br>
+                        Status: ${statusStep}<br>
+                        Details displayed for Application ID: ${appId}
+                    `;
+                }
+            } catch (error) {
+                resultDiv.className = 'result error';
+                resultDiv.textContent = `Network Error: ${error.message}`;
+            }
+        }
+    </script>
+</body>
+</html>

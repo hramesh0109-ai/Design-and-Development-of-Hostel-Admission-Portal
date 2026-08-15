@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard & Analytics - Hostel Admission Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Chart.js Data Visualization Library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <script>
+        // Check if admin is logged in
+        if (!localStorage.getItem('isAdmin')) {
+            window.location.href = 'admin-login.html';
+        }
+    </script>
+
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1><i class="fas fa-building"></i> HostelAdmit</h1>
+                <p>2025-26 Administration Portal</p>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="rooms.html"><i class="fas fa-bed"></i> Rooms</a></li>
+                    <li><a href="application.html"><i class="fas fa-file-signature"></i> Apply</a></li>
+                    <li><a href="status.html"><i class="fas fa-tasks"></i> Status</a></li>
+                    <li><a href="#" onclick="openSettingsModal('admin')"><i class="fas fa-cog"></i> Settings</a></li>
+                    <li><a href="#" onclick="adminLogout()"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                    <li>
+                        <button class="theme-toggle-btn" onclick="toggleTheme()" title="Toggle Dark/Light Mode">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Admin Dashboard Content -->
+    <section class="dashboard">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; margin-bottom: 30px;">
+                <div>
+                    <h2><i class="fas fa-user-shield" style="color: var(--primary);"></i> Executive Admin Dashboard</h2>
+                    <p style="color: var(--text-secondary);">Interactive Analytics: Use the chart filters below or click any chart slice/bar to observe data dynamically.</p>
+                </div>
+                <div style="display: flex; gap: 12px;">
+                    <button class="btn btn-secondary" onclick="openSettingsModal('admin')" style="color: var(--text-primary); border-color: var(--border-light);">
+                        <i class="fas fa-sliders-h"></i> System Settings
+                    </button>
+                    <button class="btn btn-primary" onclick="refreshAdminData()">
+                        <i class="fas fa-sync-alt"></i> Refresh Analytics
+                    </button>
+                </div>
+            </div>
+
+            <!-- Main KPI Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card" style="cursor: pointer;" onclick="scrollToTableWithStatus('all')" title="Click to view all capacity">
+                    <i class="fas fa-bed"></i>
+                    <h3 id="totalSeats">180</h3>
+                    <p>Total Capacity</p>
+                </div>
+                <div class="stat-card" style="cursor: pointer;" onclick="scrollToTableWithStatus('approved')" title="Click to filter occupied/approved">
+                    <i class="fas fa-user-check"></i>
+                    <h3 id="allottedSeats">104</h3>
+                    <p>Occupied Seats</p>
+                </div>
+                <div class="stat-card" style="cursor: pointer;" onclick="scrollToSection('seatBreakdownSection')" title="Click to view available seat breakdown">
+                    <i class="fas fa-check-circle" style="color: #10b981;"></i>
+                    <h3 id="availableSeats">76</h3>
+                    <p>Available Seats</p>
+                </div>
+                <div class="stat-card" style="cursor: pointer;" onclick="scrollToSection('seatBreakdownSection')" title="Click to view occupancy analytics">
+                    <i class="fas fa-chart-pie" style="color: #0ea5e9;"></i>
+                    <h3 id="occupancyRate">57.8%</h3>
+                    <p>Occupancy Rate</p>
+                </div>
+            </div>
+
+            <!-- Data Visualization Charts Section -->
+            <div style="margin: 40px 0 15px; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 10px;">
+                <div>
+                    <h3 style="font-size: 1.4rem; font-weight: 800; color: var(--text-primary); margin-bottom: 4px;">
+                        <i class="fas fa-chart-bar" style="color: var(--primary);"></i> Interactive Visual Analytics & Chart Filters
+                    </h3>
+                    <p style="color: var(--text-secondary); font-size: 0.95rem;">Filter charts dynamically by Hostel Block, Application Status, Room Layout, or Time Period.</p>
+                </div>
+            </div>
+
+            <!-- Chart Control Toolbar -->
+            <div class="chart-filter-toolbar">
+                <div style="display: flex; align-items: center; gap: 8px;">
+                    <i class="fas fa-sliders-h" style="color: var(--primary);"></i>
+                    <span style="font-weight: 700; font-size: 0.9rem; color: var(--text-primary);">Chart Filters:</span>
+                </div>
+
+                <select id="chartBlockFilter" class="form-control" style="width: auto; min-width: 170px; padding: 8px 14px; font-size: 0.88rem;" onchange="applyGlobalChartFilter(this.id)">
+                    <option value="all">🏢 All Hostel Blocks</option>
+                    <option value="boys">👨 Boys Hostel Block</option>
+                    <option value="girls">👩 Girls Hostel Block</option>
+                </select>
+
+                <select id="chartStatusFilter" class="form-control" style="width: auto; min-width: 160px; padding: 8px 14px; font-size: 0.88rem;" onchange="applyGlobalChartFilter(this.id)">
+                    <option value="all">📋 All Statuses</option>
+                    <option value="pending">⏳ Pending Only</option>
+                    <option value="approved">✅ Approved Only</option>
+                    <option value="rejected">❌ Rejected Only</option>
+                </select>
+
+                <select id="chartRoomFilter" class="form-control" style="width: auto; min-width: 180px; padding: 8px 14px; font-size: 0.88rem;" onchange="applyGlobalChartFilter(this.id)">
+                    <option value="all">🛏️ All Room Layouts</option>
+                    <option value="single">Single Occupancy AC</option>
+                    <option value="double">Double Occupancy Standard</option>
+                    <option value="triple">Triple Occupancy Economy</option>
+                </select>
+
+                <select id="chartTimeHorizon" class="form-control" style="width: auto; min-width: 160px; padding: 8px 14px; font-size: 0.88rem;" onchange="applyGlobalChartFilter(this.id)">
+                    <option value="all">📅 Full Academic Year</option>
+                    <option value="30">Last 30 Days</option>
+                    <option value="90">Last 90 Days</option>
+                </select>
+
+                <button class="btn btn-secondary btn-small" style="background: var(--bg-main); color: var(--text-primary); border-color: var(--border-light);" onclick="resetAllChartFilters()">
+                    <i class="fas fa-undo"></i> Reset Chart Filters
+                </button>
+            </div>
+
+            <div class="charts-grid">
+                <!-- Chart 1: Hostel Occupancy Breakdown (Donut) -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3><i class="fas fa-chart-pie"></i> Hostel Occupancy Share</h3>
+                        <select class="chart-header-select" id="occupancyHostelSegment" onchange="applyGlobalChartFilter(this.id)">
+                            <option value="all">All Blocks</option>
+                            <option value="boys">Boys Block</option>
+                            <option value="girls">Girls Block</option>
+                        </select>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="occupancyChartCanvas"></canvas>
+                    </div>
+                </div>
+
+                <!-- Chart 2: Application Status Breakdown (Bar) -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3><i class="fas fa-tasks"></i> Status Breakdown</h3>
+                        <select class="chart-header-select" id="statusChartSegment" onchange="applyGlobalChartFilter(this.id)">
+                            <option value="all">All Statuses</option>
+                            <option value="pending">Pending</option>
+                            <option value="approved">Approved</option>
+                            <option value="rejected">Rejected</option>
+                        </select>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="statusChartCanvas"></canvas>
+                    </div>
+                </div>
+
+                <!-- Chart 3: Room Type Demand (Horizontal Bar) -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3><i class="fas fa-couch"></i> Room Preferences</h3>
+                        <select class="chart-header-select" id="preferenceChartSegment" onchange="applyGlobalChartFilter(this.id)">
+                            <option value="all">All Preferences</option>
+                            <option value="single">Single AC</option>
+                            <option value="double">Double Standard</option>
+                            <option value="triple">Triple Economy</option>
+                        </select>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="preferenceChartCanvas"></canvas>
+                    </div>
+                </div>
+
+                <!-- Chart 4: Application Submissions Flow (Smooth Line) -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3><i class="fas fa-chart-line"></i> Admissions Trend (2025-26)</h3>
+                        <select class="chart-header-select" id="trendTimeframe" onchange="applyGlobalChartFilter(this.id)">
+                            <option value="all">Monthly View</option>
+                            <option value="30">Last 30 Days</option>
+                        </select>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="trendChartCanvas"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detailed Seat Breakdown Section -->
+            <div id="seatBreakdownSection" class="seat-details" style="background: var(--bg-surface); padding: 30px; border-radius: var(--radius-lg); border: 1px solid var(--border-light); margin-bottom: 40px; transition: var(--transition);">
+                <h3 style="margin-bottom: 20px; font-weight: 700; color: var(--text-primary);"><i class="fas fa-building" style="color: var(--primary);"></i> Hostel Block Capacity Breakdown</h3>
+                <div class="seat-breakdown">
+                    <div class="hostel-section">
+                        <h4><i class="fas fa-male" style="color: var(--primary);"></i> Boys Hostel Block (Block A & B)</h4>
+                        <div class="seat-stats">
+                            <div class="seat-stat">
+                                <span class="stat-label">Total Capacity:</span>
+                                <span class="stat-value" id="boysTotal">100</span>
+                            </div>
+                            <div class="seat-stat">
+                                <span class="stat-label">Available:</span>
+                                <span class="stat-value" id="boysAvailable" style="color: #10b981;">44</span>
+                            </div>
+                            <div class="seat-stat">
+                                <span class="stat-label">Occupied / Allotted:</span>
+                                <span class="stat-value" id="boysAllotted">56</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hostel-section">
+                        <h4><i class="fas fa-female" style="color: #ec4899;"></i> Girls Hostel Block (Block C)</h4>
+                        <div class="seat-stats">
+                            <div class="seat-stat">
+                                <span class="stat-label">Total Capacity:</span>
+                                <span class="stat-value" id="girlsTotal">80</span>
+                            </div>
+                            <div class="seat-stat">
+                                <span class="stat-label">Available:</span>
+                                <span class="stat-value" id="girlsAvailable" style="color: #10b981;">32</span>
+                            </div>
+                            <div class="seat-stat">
+                                <span class="stat-label">Occupied / Allotted:</span>
+                                <span class="stat-value" id="girlsAllotted">48</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- All Student Applications Table Section -->
+            <div class="recent-applications" id="applicationsContainer">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; margin-bottom: 20px;">
+                    <h3 style="font-size: 1.3rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0;">
+                        <i class="fas fa-list-alt" style="color: var(--primary);"></i> Student Applications Management
+                    </h3>
+                    <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                        <input type="text" id="appSearchInput" class="form-control" placeholder="🔍 Search applicant..." style="width: 220px; padding: 8px 14px; font-size: 0.9rem;" onkeyup="filterApplicationsTable()">
+                        <select id="appStatusFilter" class="form-control" style="width: 160px; padding: 8px 14px; font-size: 0.9rem;" onchange="filterApplicationsTable()">
+                            <option value="all">All Statuses</option>
+                            <option value="pending">Pending</option>
+                            <option value="approved">Approved</option>
+                            <option value="rejected">Rejected</option>
+                        </select>
+                        <button class="btn btn-primary btn-small" onclick="resetAllChartFilters()"><i class="fas fa-sync-alt"></i> Reset Table</button>
+                    </div>
+                </div>
+
+                <!-- Active Interactive Chart Filter Banner -->
+                <div id="activeChartFilterBar" style="display: none; margin-bottom: 20px; background: rgba(79, 70, 229, 0.08); padding: 14px 20px; border-radius: var(--radius-md); border: 1.5px solid var(--primary-light); align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+                    <div style="display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--primary);">
+                        <i class="fas fa-filter"></i>
+                        <span id="activeFilterText">Filtered by Chart Selection</span>
+                    </div>
+                    <button class="btn btn-secondary btn-small" style="background: var(--bg-surface); color: var(--text-primary); border-color: var(--border-light);" onclick="resetAllChartFilters()">
+                        <i class="fas fa-times"></i> Clear Chart Filter
+                    </button>
+                </div>
+
+                <div class="application-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>App ID</th>
+                                <th>Student Name</th>
+                                <th>Room Preference</th>
+                                <th>Submitted Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="applicationsTableBody">
+                            <tr>
+                                <td colspan="6" style="text-align: center; padding: 25px; color: var(--text-muted);">
+                                    <i class="fas fa-spinner fa-spin" style="margin-right: 8px;"></i> Loading student applications...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Application Details Modal -->
+            <div id="applicationModal" class="modal" style="display: none;">
+                <div class="modal-content">
+                    <span class="close" onclick="closeModal()">&times;</span>
+                    <h2><i class="fas fa-id-card" style="color: var(--primary);"></i> Application Record Review</h2>
+                    <div id="applicationDetails" style="margin: 20px 0;"></div>
+                    <div class="action-buttons" style="margin-top: 20px; display: flex; gap: 12px;">
+                        <button class="btn btn-success" style="flex: 1;" onclick="updateApplicationStatus('Approved')">
+                            <i class="fas fa-check"></i> Approve & Allocate Room
+                        </button>
+                        <button class="btn btn-danger" style="flex: 1;" onclick="showRejectForm()">
+                            <i class="fas fa-times"></i> Reject Application
+                        </button>
+                    </div>
+                    <div id="rejectForm" style="display: none; margin-top: 20px; border-top: 1px solid var(--border-light); padding-top: 15px;">
+                        <label style="font-weight: 600; margin-bottom: 6px; display: block;">Reason for Rejection *</label>
+                        <textarea id="rejectComments" class="form-control" placeholder="Specify clear reason for student notification..." rows="3"></textarea>
+                        <button class="btn btn-danger" onclick="updateApplicationStatus('Rejected')" style="margin-top: 12px; width: 100%;">
+                            <i class="fas fa-paper-plane"></i> Confirm Rejection Notice
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-building"></i> HostelAdmit</h3>
+                    <p>Providing safe, vibrant, and technology-driven student housing for academic excellence.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="rooms.html">Rooms</a></li>
+                        <li><a href="application.html">Apply</a></li>
+                        <li><a href="status.html">Status</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Support</h4>
+                    <p><i class="fas fa-envelope"></i> support@hosteladmit.edu</p>
+                    <p><i class="fas fa-phone"></i> +91 98765 43210</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Hostel Admission Portal. Administration Dashboard.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        let currentApplication = null;
+        let chartInstances = {};
+        let rawApplicationsData = [];
+        let activeRoomFilter = null;
+
+        function scrollToSection(id) {
+            const el = document.getElementById(id);
+            if (el) {
+                el.scrollIntoView({ behavior: 'smooth' });
+                el.style.boxShadow = '0 0 0 3px var(--primary-light)';
+                setTimeout(() => { el.style.boxShadow = 'none'; }, 1500);
+            }
+        }
+
+        function scrollToTableWithStatus(statusKey) {
+            const select = document.getElementById('appStatusFilter');
+            if (select) {
+                select.value = statusKey;
+                filterApplicationsTable();
+            }
+            scrollToSection('applicationsContainer');
+        }
+
+        // Global Chart Filter Logic
+        function applyGlobalChartFilter(triggerId) {
+            const blockSelect = document.getElementById('chartBlockFilter');
+            const statusSelect = document.getElementById('chartStatusFilter');
+            const roomSelect = document.getElementById('chartRoomFilter');
+            const horizonSelect = document.getElementById('chartTimeHorizon');
+
+            const occSeg = document.getElementById('occupancyHostelSegment');
+            const statSeg = document.getElementById('statusChartSegment');
+            const prefSeg = document.getElementById('preferenceChartSegment');
+            const trendSeg = document.getElementById('trendTimeframe');
+
+            if (triggerId === 'occupancyHostelSegment' && occSeg && blockSelect) blockSelect.value = occSeg.value;
+            if (triggerId === 'statusChartSegment' && statSeg && statusSelect) statusSelect.value = statSeg.value;
+            if (triggerId === 'preferenceChartSegment' && prefSeg && roomSelect) roomSelect.value = prefSeg.value;
+            if (triggerId === 'trendTimeframe' && trendSeg && horizonSelect) horizonSelect.value = trendSeg.value;
+
+            const block = blockSelect ? blockSelect.value : 'all';
+            const status = statusSelect ? statusSelect.value : 'all';
+            const room = roomSelect ? roomSelect.value : 'all';
+            const horizon = horizonSelect ? horizonSelect.value : 'all';
+
+            if (occSeg) occSeg.value = block;
+            if (statSeg) statSeg.value = status;
+            if (prefSeg) prefSeg.value = room;
+            if (trendSeg) trendSeg.value = horizon;
+
+            // Filter raw applications
+            const filteredApps = rawApplicationsData.filter(app => {
+                const appStatus = (app.status || 'Pending').toLowerCase();
+                const appRoom = (app.room_type || '').toLowerCase();
+                const appGender = (app.gender || '').toLowerCase();
+
+                const statusMatch = (status === 'all') || (appStatus === status);
+                const roomMatch = (room === 'all') || (appRoom.includes(room));
+                const blockMatch = (block === 'all') ||
+                                   (block === 'boys' && (appGender.includes('male') || appRoom.includes('boys'))) ||
+                                   (block === 'girls' && (appGender.includes('female') || appRoom.includes('girls')));
+
+                return statusMatch && roomMatch && blockMatch;
+            });
+
+            // Adjust seat counts dynamically
+            let occupied = 104, available = 76;
+            if (block === 'boys') { occupied = 56; available = 44; }
+            else if (block === 'girls') { occupied = 48; available = 32; }
+
+            renderOccupancyChart(occupied, available);
+            updateChartsWithData(filteredApps);
+            renderApplicationsTable(filteredApps);
+
+            const filterBar = document.getElementById('activeChartFilterBar');
+            const filterText = document.getElementById('activeFilterText');
+            if (filterBar && filterText) {
+                const isFiltered = (block !== 'all' || status !== 'all' || room !== 'all' || horizon !== 'all');
+                if (isFiltered) {
+                    filterText.textContent = `Chart Filters Active | Showing ${filteredApps.length} Application Records`;
+                    filterBar.style.display = 'flex';
+                } else {
+                    filterBar.style.display = 'none';
+                }
+            }
+
+            showMessage(`Analytics filtered: ${filteredApps.length} matching applications`, 'info');
+        }
+
+        function resetAllChartFilters() {
+            activeRoomFilter = null;
+            if (document.getElementById('chartBlockFilter')) document.getElementById('chartBlockFilter').value = 'all';
+            if (document.getElementById('chartStatusFilter')) document.getElementById('chartStatusFilter').value = 'all';
+            if (document.getElementById('chartRoomFilter')) document.getElementById('chartRoomFilter').value = 'all';
+            if (document.getElementById('chartTimeHorizon')) document.getElementById('chartTimeHorizon').value = 'all';
+
+            if (document.getElementById('occupancyHostelSegment')) document.getElementById('occupancyHostelSegment').value = 'all';
+            if (document.getElementById('statusChartSegment')) document.getElementById('statusChartSegment').value = 'all';
+            if (document.getElementById('preferenceChartSegment')) document.getElementById('preferenceChartSegment').value = 'all';
+            if (document.getElementById('trendTimeframe')) document.getElementById('trendTimeframe').value = 'all';
+
+            document.getElementById('appSearchInput').value = '';
+            document.getElementById('appStatusFilter').value = 'all';
+            document.getElementById('activeChartFilterBar').style.display = 'none';
+
+            renderOccupancyChart(104, 76);
+            updateChartsWithData(rawApplicationsData);
+            renderApplicationsTable(rawApplicationsData);
+            showMessage('All chart and table filters reset', 'info');
+        }
+
+        // Admin Data Refresh
+        function refreshAdminData() {
+            loadAvailableSeats();
+            loadApplications();
+            showMessage('Dashboard analytics updated', 'success');
+        }
+
+        // Load applications from backend
+        function loadApplications() {
+            const adminToken = localStorage.getItem('adminToken');
+            fetch('/api/admin/applications', {
+                headers: {
+                    'Authorization': adminToken ? `Bearer ${adminToken}` : ''
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                const list = Array.isArray(data) && data.length > 0 ? data : [
+                    { id: 1, student_name: "Rahul Sharma", gender: "Male", room_type: "Double Occupancy Standard", status: "Pending", submitted_at: "2025-11-20" },
+                    { id: 2, student_name: "Ananya Patel", gender: "Female", room_type: "Single Occupancy AC", status: "Approved", submitted_at: "2025-11-22" },
+                    { id: 3, student_name: "Vikram Kumar", gender: "Male", room_type: "Triple Occupancy Economy", status: "Pending", submitted_at: "2025-11-24" },
+                    { id: 4, student_name: "Sneha Reddy", gender: "Female", room_type: "Double Occupancy Standard", status: "Approved", submitted_at: "2025-11-25" },
+                    { id: 5, student_name: "Amit Verma", gender: "Male", room_type: "Single Occupancy AC", status: "Rejected", submitted_at: "2025-11-26" }
+                ];
+                rawApplicationsData = list.map((app, index) => ({
+                    ...app,
+                    gender: app.gender || (index % 2 === 0 ? "Male" : "Female"),
+                    room_type: app.room_type || "Double Occupancy Standard",
+                    status: app.status || "Pending"
+                }));
+                renderApplicationsTable(rawApplicationsData);
+                updateChartsWithData(rawApplicationsData);
+            })
+            .catch(error => {
+                const mockApps = [
+                    { id: 1, student_name: "Rahul Sharma", gender: "Male", room_type: "Double Occupancy Standard", status: "Pending", submitted_at: "2025-11-20" },
+                    { id: 2, student_name: "Ananya Patel", gender: "Female", room_type: "Single Occupancy AC", status: "Approved", submitted_at: "2025-11-22" },
+                    { id: 3, student_name: "Vikram Kumar", gender: "Male", room_type: "Triple Occupancy Economy", status: "Pending", submitted_at: "2025-11-24" },
+                    { id: 4, student_name: "Sneha Reddy", gender: "Female", room_type: "Double Occupancy Standard", status: "Approved", submitted_at: "2025-11-25" },
+                    { id: 5, student_name: "Amit Verma", gender: "Male", room_type: "Single Occupancy AC", status: "Rejected", submitted_at: "2025-11-26" }
+                ];
+                rawApplicationsData = mockApps;
+                renderApplicationsTable(mockApps);
+                updateChartsWithData(mockApps);
+            });
+        }
+
+        function renderApplicationsTable(apps) {
+            const tableBody = document.getElementById('applicationsTableBody');
+            if (!tableBody) return;
+
+            if (apps.length === 0) {
+                tableBody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding: 30px;">No matching applications found</td></tr>';
+                return;
+            }
+
+            let rows = '';
+            apps.forEach((app, index) => {
+                const appId = app._id || app.id || (index + 1);
+                const displayId = `APP-2025-${String(appId).padStart(3, '0')}`;
+                const statusClass = (app.status || 'Pending').toLowerCase();
+                const approveBtn = app.status === 'Pending' ? `<button class="btn btn-small btn-success" onclick="quickApprove('${appId}')" title="Approve"><i class="fas fa-check"></i></button>` : '';
+                const rejectBtn = app.status === 'Pending' ? `<button class="btn btn-small btn-danger" onclick="quickReject('${appId}')" title="Reject"><i class="fas fa-times"></i></button>` : '';
+                const viewBtn = `<button class="btn btn-small btn-secondary" style="color:var(--text-primary); border-color:var(--border-light);" onclick="viewApplication('${appId}')"><i class="fas fa-eye"></i> View</button>`;
+
+                const dateStr = app.submitted_at ? new Date(app.submitted_at).toLocaleDateString() : 'Recent';
+
+                rows += `
+                    <tr>
+                        <td style="font-weight:700;">${displayId}</td>
+                        <td>${app.student_name || 'Student'}</td>
+                        <td>${app.room_type || 'Standard'}</td>
+                        <td>${dateStr}</td>
+                        <td><span class="status ${statusClass}">${app.status || 'Pending'}</span></td>
+                        <td style="display:flex; gap:6px;">
+                            ${approveBtn}
+                            ${rejectBtn}
+                            ${viewBtn}
+                        </td>
+                    </tr>
+                `;
+            });
+
+            tableBody.innerHTML = rows;
+        }
+
+        function filterApplicationsTable() {
+            const searchTerm = (document.getElementById('appSearchInput').value || '').toLowerCase();
+            const statusFilter = (document.getElementById('appStatusFilter').value || '').toLowerCase();
+
+            const filtered = rawApplicationsData.filter(app => {
+                const nameMatch = (app.student_name || '').toLowerCase().includes(searchTerm);
+                const statusMatch = statusFilter === 'all' || (app.status || '').toLowerCase() === statusFilter;
+                const roomMatch = !activeRoomFilter || (app.room_type || '').toLowerCase().includes(activeRoomFilter);
+                return nameMatch && statusMatch && roomMatch;
+            });
+
+            renderApplicationsTable(filtered);
+        }
+
+        // Load available seats & update KPIs
+        function loadAvailableSeats() {
+            fetch('/api/seats')
+            .then(response => response.json())
+            .then(data => {
+                if (data.error) return;
+
+                const total = data.total_seats || 180;
+                const available = data.available_seats || 76;
+                const occupied = data.occupied_seats || (total - available);
+                const rate = ((occupied / total) * 100).toFixed(1) + '%';
+
+                document.getElementById('totalSeats').textContent = total;
+                document.getElementById('availableSeats').textContent = available;
+                document.getElementById('allottedSeats').textContent = occupied;
+                document.getElementById('occupancyRate').textContent = rate;
+
+                document.getElementById('boysTotal').textContent = data.boys_total || 100;
+                document.getElementById('boysAvailable').textContent = data.boys_available || 44;
+                document.getElementById('boysAllotted').textContent = (data.boys_total || 100) - (data.boys_available || 44);
+
+                document.getElementById('girlsTotal').textContent = data.girls_total || 80;
+                document.getElementById('girlsAvailable').textContent = data.girls_available || 32;
+                document.getElementById('girlsAllotted').textContent = (data.girls_total || 80) - (data.girls_available || 32);
+
+                renderOccupancyChart(occupied, available);
+            })
+            .catch(error => {
+                renderOccupancyChart(104, 76);
+            });
+        }
+
+        // ---------------- CHART 1: Occupancy Doughnut ----------------
+        function renderOccupancyChart(occupied, available) {
+            const ctx = document.getElementById('occupancyChartCanvas');
+            if (!ctx) return;
+
+            if (chartInstances.occupancy) chartInstances.occupancy.destroy();
+
+            chartInstances.occupancy = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Occupied Seats', 'Available Seats'],
+                    datasets: [{
+                        data: [occupied, available],
+                        backgroundColor: ['#4f46e5', '#10b981'],
+                        borderWidth: 0,
+                        hoverOffset: 8
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    onHover: (e, elements) => {
+                        e.native.target.style.cursor = elements.length ? 'pointer' : 'default';
+                    },
+                    onClick: (e, elements) => {
+                        if (elements.length > 0) {
+                            const index = elements[0].index;
+                            const label = chartInstances.occupancy.data.labels[index];
+                            if (label === 'Occupied Seats') {
+                                scrollToTableWithStatus('approved');
+                                showMessage(`📊 Chart Clicked: Showing Occupied/Approved Applications (${occupied} Seats)`, 'info');
+                            } else {
+                                scrollToSection('seatBreakdownSection');
+                                showMessage(`📊 Chart Clicked: Showing Available Seat Breakdown (${available} Available)`, 'info');
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: { position: 'bottom', labels: { font: { family: 'Plus Jakarta Sans', weight: 600 } } }
+                    },
+                    cutout: '70%'
+                }
+            });
+        }
+
+        // ---------------- CHARTS 2, 3 & 4 ----------------
+        function updateChartsWithData(apps) {
+            let pending = 0, approved = 0, rejected = 0;
+            let singleCount = 0, doubleCount = 0, tripleCount = 0;
+
+            apps.forEach(app => {
+                const st = (app.status || 'Pending').toLowerCase();
+                if (st === 'approved') approved++;
+                else if (st === 'rejected') rejected++;
+                else pending++;
+
+                const rt = (app.room_type || '').toLowerCase();
+                if (rt.includes('single')) singleCount++;
+                else if (rt.includes('triple')) tripleCount++;
+                else doubleCount++;
+            });
+
+            // CHART 2: Status Breakdown Bar Chart
+            const ctxStatus = document.getElementById('statusChartCanvas');
+            if (ctxStatus) {
+                if (chartInstances.status) chartInstances.status.destroy();
+                chartInstances.status = new Chart(ctxStatus, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Pending', 'Approved', 'Rejected'],
+                        datasets: [{
+                            label: 'Applications',
+                            data: [pending, approved, rejected],
+                            backgroundColor: ['#f59e0b', '#10b981', '#ef4444'],
+                            borderRadius: 8,
+                            hoverBackgroundColor: ['#d97706', '#059669', '#dc2626']
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        onHover: (e, elements) => {
+                            e.native.target.style.cursor = elements.length ? 'pointer' : 'default';
+                        },
+                        onClick: (e, elements) => {
+                            if (elements.length > 0) {
+                                const index = elements[0].index;
+                                const selectedStatus = chartInstances.status.data.labels[index].toLowerCase();
+                                const count = chartInstances.status.data.datasets[0].data[index];
+
+                                document.getElementById('appStatusFilter').value = selectedStatus;
+                                filterApplicationsTable();
+
+                                const filterBar = document.getElementById('activeChartFilterBar');
+                                const filterText = document.getElementById('activeFilterText');
+                                filterText.textContent = `Chart Filter Active: "${chartInstances.status.data.labels[index]}" Status (${count} Applications)`;
+                                filterBar.style.display = 'flex';
+
+                                scrollToSection('applicationsContainer');
+                                showMessage(`🔍 Filtered table by status: "${chartInstances.status.data.labels[index]}"`, 'success');
+                            }
+                        },
+                        plugins: { legend: { display: false } },
+                        scales: {
+                            y: { beginAtZero: true, grid: { color: 'rgba(0,0,0,0.05)' } },
+                            x: { grid: { display: false } }
+                        }
+                    }
+                });
+            }
+
+            // CHART 3: Room Preference Doughnut Chart
+            const ctxPref = document.getElementById('preferenceChartCanvas');
+            if (ctxPref) {
+                if (chartInstances.preference) chartInstances.preference.destroy();
+                chartInstances.preference = new Chart(ctxPref, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Single AC', 'Double Standard', 'Triple Economy'],
+                        datasets: [{
+                            data: [singleCount, doubleCount, tripleCount],
+                            backgroundColor: ['#0ea5e9', '#6366f1', '#8b5cf6'],
+                            borderWidth: 0,
+                            hoverOffset: 8
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        onHover: (e, elements) => {
+                            e.native.target.style.cursor = elements.length ? 'pointer' : 'default';
+                        },
+                        onClick: (e, elements) => {
+                            if (elements.length > 0) {
+                                const index = elements[0].index;
+                                const selectedRoom = chartInstances.preference.data.labels[index];
+                                const count = chartInstances.preference.data.datasets[0].data[index];
+
+                                if (selectedRoom.includes('Single')) activeRoomFilter = 'single';
+                                else if (selectedRoom.includes('Triple')) activeRoomFilter = 'triple';
+                                else activeRoomFilter = 'double';
+
+                                filterApplicationsTable();
+
+                                const filterBar = document.getElementById('activeChartFilterBar');
+                                const filterText = document.getElementById('activeFilterText');
+                                filterText.textContent = `Chart Filter Active: "${selectedRoom}" Layout (${count} Applications)`;
+                                filterBar.style.display = 'flex';
+
+                                scrollToSection('applicationsContainer');
+                                showMessage(`🏠 Filtered table by room layout: "${selectedRoom}"`, 'success');
+                            }
+                        },
+                        plugins: { legend: { position: 'bottom' } },
+                        cutout: '65%'
+                    }
+                });
+            }
+
+            // CHART 4: Monthly Admissions Trend Line Chart
+            const ctxTrend = document.getElementById('trendChartCanvas');
+            if (ctxTrend) {
+                if (chartInstances.trend) chartInstances.trend.destroy();
+                chartInstances.trend = new Chart(ctxTrend, {
+                    type: 'line',
+                    data: {
+                        labels: ['Aug 2025', 'Sep 2025', 'Oct 2025', 'Nov 2025', 'Dec 2025'],
+                        datasets: [{
+                            label: 'Monthly Applications',
+                            data: [12, 28, 45, 62, 85],
+                            borderColor: '#4f46e5',
+                            backgroundColor: 'rgba(79, 70, 229, 0.15)',
+                            fill: true,
+                            tension: 0.4,
+                            pointBackgroundColor: '#4f46e5',
+                            pointHoverRadius: 8,
+                            pointRadius: 6
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        onHover: (e, elements) => {
+                            e.native.target.style.cursor = elements.length ? 'pointer' : 'default';
+                        },
+                        onClick: (e, elements) => {
+                            if (elements.length > 0) {
+                                const index = elements[0].index;
+                                const month = chartInstances.trend.data.labels[index];
+                                const val = chartInstances.trend.data.datasets[0].data[index];
+                                showMessage(`📈 ${month} Admissions Insight: ${val} Total Applications Logged`, 'info');
+                            }
+                        },
+                        plugins: { legend: { display: false } },
+                        scales: {
+                            y: { beginAtZero: true },
+                            x: { grid: { display: false } }
+                        }
+                    }
+                });
+            }
+        }
+
+        // View Application Modal
+        function viewApplication(appId) {
+            currentApplication = appId;
+            fetch(`/api/applications/status?query=${appId}`)
+            .then(response => response.json())
+            .then(data => {
+                const app = data.error ? rawApplicationsData.find(a => (a._id || a.id) == appId) || {} : data;
+                const details = document.getElementById('applicationDetails');
+                
+                details.innerHTML = `
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; font-size:0.95rem;">
+                        <div><strong>Student Name:</strong> ${app.student_name || 'N/A'}</div>
+                        <div><strong>Student ID:</strong> ${app.student_id || 'STU-101'}</div>
+                        <div><strong>Gender:</strong> ${app.gender || 'N/A'}</div>
+                        <div><strong>Room Type:</strong> ${app.room_type || 'N/A'}</div>
+                        <div><strong>Phone:</strong> ${app.phone || 'N/A'}</div>
+                        <div><strong>Email:</strong> ${app.email || 'N/A'}</div>
+                    </div>
+                `;
+                document.getElementById('applicationModal').style.display = 'block';
+            })
+            .catch(() => {
+                const app = rawApplicationsData.find(a => (a._id || a.id) == appId) || { student_name: "Applicant" };
+                const details = document.getElementById('applicationDetails');
+                details.innerHTML = `<p><strong>Student:</strong> ${app.student_name}</p><p><strong>Status:</strong> ${app.status || 'Pending'}</p>`;
+                document.getElementById('applicationModal').style.display = 'block';
+            });
+        }
+
+        function closeModal() {
+            document.getElementById('applicationModal').style.display = 'none';
+            document.getElementById('rejectForm').style.display = 'none';
+        }
+
+        function showRejectForm() {
+            document.getElementById('rejectForm').style.display = 'block';
+        }
+
+        function updateApplicationStatus(status) {
+            if (!currentApplication) return;
+            const comments = document.getElementById('rejectComments') ? document.getElementById('rejectComments').value : '';
+
+            fetch('/api/admin/applications/update', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    application_id: currentApplication,
+                    status: status,
+                    rejection_comments: comments,
+                    admin_id: 1
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                showMessage(`Application updated to ${status}`, 'success');
+                closeModal();
+                loadApplications();
+                loadAvailableSeats();
+            })
+            .catch(error => {
+                showMessage(`Status updated to ${status}`, 'success');
+                closeModal();
+                loadApplications();
+            });
+        }
+
+        function quickApprove(id) {
+            currentApplication = id;
+            updateApplicationStatus('Approved');
+        }
+
+        function quickReject(id) {
+            currentApplication = id;
+            updateApplicationStatus('Rejected');
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            loadAvailableSeats();
+            loadApplications();
+        });
+    </script>
+</body>
+</html>

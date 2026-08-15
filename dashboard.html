@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - Hostel Admission Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1><i class="fas fa-building"></i> HostelAdmit</h1>
+                <p>2025-26 Admission Portal</p>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="rooms.html"><i class="fas fa-bed"></i> Rooms</a></li>
+                    <li><a href="dashboard.html" class="active"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                    <li><a href="status.html"><i class="fas fa-tasks"></i> Status</a></li>
+                    <li><a href="#" onclick="openSettingsModal('student')"><i class="fas fa-cog"></i> Settings</a></li>
+                    <li><a href="#" onclick="logout()" id="navLoginBtn"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                    <li>
+                        <button class="theme-toggle-btn" onclick="toggleTheme()" title="Toggle Dark/Light Mode">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Dashboard Content -->
+    <section class="dashboard">
+        <div class="container">
+            <div style="margin-bottom: 35px;">
+                <h2><i class="fas fa-tachometer-alt" style="color: var(--primary);"></i> Student Dashboard</h2>
+                <p style="color: var(--text-secondary);" id="welcomeMessage">Welcome back to your hostel application control center.</p>
+            </div>
+            
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <i class="fas fa-hourglass-half"></i>
+                    <h3>Status</h3>
+                    <p id="dashStatus">Under Review</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-bell"></i>
+                    <h3>Notifications</h3>
+                    <p id="dashNotifCount">3 unread</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-bed"></i>
+                    <h3>Available Seats</h3>
+                    <p id="availableSeats">Loading...</p>
+                </div>
+            </div>
+            
+            <!-- Quick Actions -->
+            <div class="quick-actions" style="margin-bottom: 40px;">
+                <h3 style="margin-bottom: 20px; font-weight: 700; color: var(--text-primary);"><i class="fas fa-rocket" style="color: var(--primary);"></i> Quick Actions</h3>
+                <div class="action-buttons">
+                    <a href="application.html" class="btn btn-primary"><i class="fas fa-file-signature"></i> Apply for Hostel</a>
+                    <a href="status.html" class="btn btn-secondary" style="color: var(--text-primary); border-color: var(--border-light);"><i class="fas fa-search-location"></i> Track Live Status</a>
+                    <a href="rooms.html" class="btn btn-secondary" style="color: var(--text-primary); border-color: var(--border-light);"><i class="fas fa-search"></i> Browse Room Types</a>
+                    <button onclick="openSettingsModal('student')" class="btn btn-secondary" style="color: var(--text-primary); border-color: var(--border-light);"><i class="fas fa-user-cog"></i> Account Settings</button>
+                </div>
+            </div>
+            
+            <!-- Notifications Container -->
+            <div class="notifications" id="notificationsContainer">
+                <h3 style="margin-bottom: 20px; font-weight: 700; color: var(--text-primary);"><i class="fas fa-bell" style="color: var(--primary);"></i> Recent Notifications</h3>
+                <div class="notification">
+                    <div class="notification-icon">
+                        <i class="fas fa-info-circle"></i>
+                    </div>
+                    <div class="notification-content">
+                        <h4>Application Received</h4>
+                        <p>Your hostel application has been registered successfully in the portal.</p>
+                        <div class="notification-time">Today</div>
+                    </div>
+                </div>
+                <div class="notification">
+                    <div class="notification-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="notification-content">
+                        <h4>Document Verification</h4>
+                        <p>Your student ID and address details have been validated.</p>
+                        <div class="notification-time">Yesterday</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-building"></i> HostelAdmit</h3>
+                    <p>Providing safe, vibrant, and technology-driven student housing for academic excellence.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="rooms.html">Explore Rooms</a></li>
+                        <li><a href="application.html">Apply Now</a></li>
+                        <li><a href="status.html">Track Application</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Support</h4>
+                    <p><i class="fas fa-envelope"></i> support@hosteladmit.edu</p>
+                    <p><i class="fas fa-phone"></i> +91 98765 43210</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Hostel Admission Portal. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        function logout() {
+            localStorage.removeItem('currentUser');
+            localStorage.removeItem('token');
+            window.location.href = 'login.html';
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            if (typeof loadDashboardData === 'function') {
+                loadDashboardData();
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+[
+  {
+    "id": 1,
+    "name": "H RAMESH",
+    "email": "hramesh0109@gmail.com",
+    "phone": "7676533974",
+    "student_id": "4eg24ai402",
+    "password": "$2a$10$kOuJHtjlAXF8bS32jFdM1.PzULq6euqLTqQDBLROpexN4lAhhftba",
+    "created_at": "2025-11-30 07:22:43"
+  },
+  {
+    "id": 2,
+    "name": "gowtham d",
+    "email": "ramesharmylover@gmail.com",
+    "phone": "7026732146",
+    "student_id": "4eg24au402",
+    "password": "$2y$12$n/NkE9zHTMfR/NlchOqgm.9MjwZWWbCxjXsyRHWmAJeF2E6Jq5T96",
+    "created_at": "2025-12-03 17:24:14"
+  },
+  {
+    "id": 3,
+    "name": "gowtham d",
+    "email": "sachinsachi360@gmail.com",
+    "phone": "7026732146",
+    "student_id": "4EG24AU404",
+    "password": "$2y$12$An9bVuUZZVVJMPFNuvogk.PM.v7w74Om.zaANlGcNJTXYlUr4zJrC",
+    "created_at": "2025-12-05 06:40:23"
+  },
+  {
+    "id": 4,
+    "name": "Mohammed Taib",
+    "email": "kannada69@gmail.com",
+    "phone": "9901266757",
+    "student_id": "4EG23AI030",
+    "password": "$2y$12$/tO6fH4N1JAmMuZ7ekIfxurQUFwE11l98KwB15B5/tIxInfDTty5m",
+    "created_at": "2025-12-05 06:57:11"
+  },
+  {
+    "id": 5,
+    "name": "abc",
+    "email": "abcd1@gmail.com",
+    "phone": "9876543210",
+    "student_id": "4EG24AU407",
+    "password": "$2a$10$3C1MsSJPahehaWY2vypxTOl71tSTYIRR7qRO6Vlb8MC75NZu.p8Vu",
+    "created_at": "2025-12-09T16:11:29.375Z"
+  },
+  {
+    "id": 6,
+    "name": "rcb rameshee",
+    "email": "rameshphots09@gmail.com",
+    "phone": "7676533974",
+    "student_id": "4EG24AU405",
+    "password": "$2a$10$vswyF9b33Fncznci9YG/demKdQk5ECwUaoiqNr7OzF2HaLzPXp5LW",
+    "created_at": "2026-08-03T15:45:57.052Z"
+  },
+  {
+    "id": 7,
+    "name": "Test Node Student",
+    "email": "test_1786774859206@example.com",
+    "phone": "9876543210",
+    "student_id": "TEST_1786774859206",
+    "password": "$2a$10$emSQNeCzGJxO1t2Lob3Wy.QRK52HscK5Qadux.3/0PNHQHCsVt7Uy",
+    "created_at": "2026-08-15T06:20:59.291Z"
+  }
+]

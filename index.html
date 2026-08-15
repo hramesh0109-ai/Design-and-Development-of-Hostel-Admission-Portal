@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hostel Admission Portal - Modern Living for Students</title>
+    <meta name="description" content="Apply for campus hostel accommodation for the academic year 2025-26. Explore available room types, amenities, fees, and application status.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1><i class="fas fa-building"></i> HostelAdmit</h1>
+                <p>Admission Portal 2025-26</p>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="active"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="rooms.html"><i class="fas fa-bed"></i> Rooms</a></li>
+                    <li><a href="application.html"><i class="fas fa-file-signature"></i> Apply</a></li>
+                    <li><a href="status.html"><i class="fas fa-tasks"></i> Status</a></li>
+                    <li><a href="login.html" id="navLoginBtn"><i class="fas fa-user-circle"></i> Login</a></li>
+                    <li>
+                        <button class="theme-toggle-btn" onclick="toggleTheme()" title="Toggle Dark/Light Mode">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i class="fas fa-bolt"></i> Admissions Open for Academic Year 2025-26
+                </div>
+                <h1>Experience Premium & Secure Hostel Accommodation</h1>
+                <p>Seamless online application, instant status tracking, transparent room allocation, and world-class amenities designed for your academic success.</p>
+                <div class="cta-buttons">
+                    <a href="register.html" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Register & Apply Now</a>
+                    <a href="rooms.html" class="btn btn-secondary"><i class="fas fa-search"></i> Explore Rooms</a>
+                    <a href="status.html" class="btn btn-secondary"><i class="fas fa-search-location"></i> Track Status</a>
+                </div>
+
+                <!-- Hero Quick Stats Banner -->
+                <div class="hero-stats-banner">
+                    <div class="hero-stat-item">
+                        <h4>500+</h4>
+                        <p>Student Residents</p>
+                    </div>
+                    <div class="hero-stat-item">
+                        <h4>4</h4>
+                        <p>Modern Blocks</p>
+                    </div>
+                    <div class="hero-stat-item">
+                        <h4>99.8%</h4>
+                        <p>Satisfaction Rate</p>
+                    </div>
+                    <div class="hero-stat-item">
+                        <h4>24/7</h4>
+                        <p>CCTV & Guarded Security</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2>Why Choose Our Hostel Community?</h2>
+            <p class="section-subtitle">Designed to offer the perfect balance between quiet study environment and vibrant community living.</p>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <i class="fas fa-wifi"></i>
+                    <h3>Gigabit Wi-Fi Network</h3>
+                    <p>High-speed fibre optic internet access throughout all floors and common rooms with 99.9% uptime.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-utensils"></i>
+                    <h3>Hygienic Dining & Mess</h3>
+                    <p>Chef-curated nutritious multi-cuisine meal plans prepared in ISO-certified clean kitchens.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Smart Biometric Security</h3>
+                    <p>24/7 CCTV monitoring, automated biometric access gates, and round-the-clock trained security wardens.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-book-reader"></i>
+                    <h3>Air-Conditioned Study Lounge</h3>
+                    <p>Quiet 24/7 reading halls equipped with ergonomic seating, individual power sockets, and print kiosks.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Fee Calculator Section -->
+    <section class="calculator-section">
+        <div class="container">
+            <div class="calculator-card">
+                <div class="calc-grid">
+                    <div>
+                        <h2><i class="fas fa-calculator" style="color: var(--primary);"></i> Interactive Fee Estimator</h2>
+                        <p style="color: var(--text-secondary); margin-bottom: 25px;">Select your preferred room layout, dining plan, and stay duration to estimate your total hostel fee instantly.</p>
+                        
+                        <div class="form-group">
+                            <label for="calcRoomType"><i class="fas fa-bed"></i> Room Type</label>
+                            <select id="calcRoomType" class="form-control" onchange="updateFeeCalculator()">
+                                <option value="double">Double Sharing Standard (₹7,000 / month)</option>
+                                <option value="single">Single Deluxe AC (₹10,000 / month)</option>
+                                <option value="triple">Triple Sharing Economy (₹5,000 / month)</option>
+                                <option value="executive">Executive Suite Premium (₹15,000 / month)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="calcMeal"><i class="fas fa-hamburger"></i> Mess / Dining Plan</label>
+                            <select id="calcMeal" class="form-control" onchange="updateFeeCalculator()">
+                                <option value="veg">Standard Veg 4-Meal Plan (₹3,500 / month)</option>
+                                <option value="nonveg">Special Non-Veg Plan (₹4,500 / month)</option>
+                                <option value="none">No Dining Plan (Self Catering)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="calcDuration"><i class="fas fa-calendar-alt"></i> Academic Period</label>
+                            <select id="calcDuration" class="form-control" onchange="updateFeeCalculator()">
+                                <option value="10">Full Academic Year (10 Months)</option>
+                                <option value="5">Single Semester (5 Months)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="calc-result-box">
+                        <span style="font-size: 0.9rem; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.5px;">Estimated Total Fee</span>
+                        <div class="calc-total" id="calcTotalAmount">₹105,000</div>
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">Includes electricity, high-speed Wi-Fi, water supply, and security services.</p>
+                        
+                        <div class="calc-breakdown">
+                            <div class="calc-breakdown-row">
+                                <span>Room Accommodation:</span>
+                                <strong id="calcBaseFee">₹70,000</strong>
+                            </div>
+                            <div class="calc-breakdown-row">
+                                <span>Dining / Mess Charges:</span>
+                                <strong id="calcMealFee">₹35,000</strong>
+                            </div>
+                            <div class="calc-breakdown-row">
+                                <span>Refundable Caution Deposit:</span>
+                                <strong>₹5,000</strong>
+                            </div>
+                        </div>
+
+                        <a href="application.html" class="btn btn-primary" style="margin-top: 20px; width: 100%;">
+                            <i class="fas fa-check-circle"></i> Proceed to Apply
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="how-it-works">
+        <div class="container">
+            <h2>3-Step Easy Admission Process</h2>
+            <p class="section-subtitle">Get your room allocated in under 24 hours with our streamlined portal.</p>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Create Student Account</h3>
+                    <p>Register with your university roll number and verified mobile number.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Submit Application & Room Preference</h3>
+                    <p>Fill in your guardian details, select room type, and upload required verification documents.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Instant Approval & Tracking</h3>
+                    <p>Track your application status online in real-time and download your allotment letter.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Student Testimonials Section -->
+    <section class="testimonials-section">
+        <div class="container">
+            <h2>What Our Residents Say</h2>
+            <p class="section-subtitle">Hear from students currently residing in our hostel blocks.</p>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"The Wi-Fi speed is fantastic for my online coding projects, and the food quality in the mess feels just like home-cooked meals."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">RS</div>
+                        <div class="author-info">
+                            <h5>Rahul Sharma</h5>
+                            <p>B.Tech Computer Science, Block A</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"Super easy online admission portal! I checked my room allotment status right after applying. Security wardens are very supportive."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">AP</div>
+                        <div class="author-info">
+                            <h5>Ananya Patel</h5>
+                            <p>M.Tech Electronics, Block C</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"The 24/7 quiet study hall during semester exam weeks was a lifesaver. Rooms are spacious and well-ventilated."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">VK</div>
+                        <div class="author-info">
+                            <h5>Vikram Kumar</h5>
+                            <p>B.Sc Physics, Block B</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Accordion Section -->
+    <section class="faq-section">
+        <div class="container">
+            <h2>Frequently Asked Questions</h2>
+            <p class="section-subtitle">Find quick answers to common hostel admission and facility questions.</p>
+            <div class="faq-container">
+                <input type="text" id="faqSearch" class="faq-search-input" placeholder="🔍 Search FAQs (e.g., fees, wifi, curfew, mess)...">
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>How are hostel rooms allocated?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Rooms are allocated based on student preferences submitted in the application form and seat availability on a first-come, first-served basis following university guidelines.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>What is the night curfew timing for residents?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>The standard entry curfew for students is 9:30 PM. Late pass requests can be submitted via the student portal for academic or emergency needs.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Are mess fees included in the room rent?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Mess charges can be selected alongside your accommodation plan in the application form. You can choose 4-meal standard or non-veg options.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Can I request a room transfer later?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, room change requests can be logged in your student dashboard during the designated transfer window at the start of each semester.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-building"></i> HostelAdmit</h3>
+                    <p>Providing safe, vibrant, and technology-driven student housing for academic excellence.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="rooms.html">Explore Rooms</a></li>
+                        <li><a href="application.html">Online Application</a></li>
+                        <li><a href="status.html">Track Application</a></li>
+                        <li><a href="admin-login.html">Admin Portal</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Support</h4>
+                    <p><i class="fas fa-envelope"></i> support@hosteladmit.edu</p>
+                    <p><i class="fas fa-phone"></i> +91 98765 43210</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Campus Hostel Office, Block A</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Hostel Admission Portal. Built for Academic Excellence.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

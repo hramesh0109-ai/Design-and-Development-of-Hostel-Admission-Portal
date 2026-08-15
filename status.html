@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Application Tracker - Hostel Admission Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1><i class="fas fa-building"></i> HostelAdmit</h1>
+                <p>2025-26 Admission Portal</p>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="status.html" class="active"><i class="fas fa-tasks"></i> Status</a></li>
+                    <li><a href="login.html" id="navLoginBtn"><i class="fas fa-user-circle"></i> Login</a></li>
+                    <li>
+                        <button class="theme-toggle-btn" onclick="toggleTheme()" title="Toggle Dark/Light Mode">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Track Application Main Section -->
+    <section class="dashboard">
+        <div class="container status-tracker-wrapper">
+            
+            <!-- Hero Search Card -->
+            <div class="status-hero-banner pop-down-entry">
+                <h2><i class="fas fa-satellite-dish" style="color: var(--primary);"></i> Live Application Tracker</h2>
+                <p style="color: var(--text-secondary); max-width: 600px; margin: 8px auto 0;">Instant real-time tracking for hostel applications, document validation, and digital room allotment passes.</p>
+                
+                <div class="status-search-box">
+                    <input type="text" id="applicationId" placeholder="Enter Application ID, Student ID, or Email..." onkeydown="if(event.key==='Enter') trackApplicationStatus()">
+                    <button class="btn btn-primary" onclick="trackApplicationStatus()">
+                        <i class="fas fa-search"></i> Track Status
+                    </button>
+                </div>
+
+                <div class="quick-search-chips">
+                    <span style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600;">Sample Lookups:</span>
+                    <span class="search-chip" onclick="quickFillStatus('APP-2025-00123')"><i class="fas fa-ticket-alt"></i> APP-2025-00123</span>
+                    <span class="search-chip" onclick="quickFillStatus('STU-2025-8842')"><i class="fas fa-user-graduate"></i> STU-2025-8842</span>
+                    <span class="search-chip" onclick="quickFillStatus('alex.johnson@university.edu')"><i class="fas fa-envelope"></i> alex.johnson@university.edu</span>
+                </div>
+            </div>
+
+            <!-- Dynamic Status Content Container -->
+            <div id="statusResultCard" style="display: block;">
+                <!-- Animated Timeline Progression Stepper -->
+                <div class="timeline-stepper">
+                    <div class="timeline-progress-bar" id="stepperProgressBar" style="width: 75%;"></div>
+
+                    <div class="timeline-node completed" id="step1Node">
+                        <div class="node-icon"><i class="fas fa-file-check"></i></div>
+                        <div class="node-title">Application Submitted</div>
+                        <div class="node-date" id="step1Date">Nov 25, 2025</div>
+                    </div>
+
+                    <div class="timeline-node completed" id="step2Node">
+                        <div class="node-icon"><i class="fas fa-id-card"></i></div>
+                        <div class="node-title">Documents Verified</div>
+                        <div class="node-date" id="step2Date">Nov 26, 2025</div>
+                    </div>
+
+                    <div class="timeline-node active" id="step3Node">
+                        <div class="node-icon"><i class="fas fa-user-check"></i></div>
+                        <div class="node-title">Warden Approval</div>
+                        <div class="node-date" id="step3Date">In Progress</div>
+                    </div>
+
+                    <div class="timeline-node" id="step4Node">
+                        <div class="node-icon"><i class="fas fa-bed"></i></div>
+                        <div class="node-title">Seat Allocated</div>
+                        <div class="node-date" id="step4Date">Pending</div>
+                    </div>
+                </div>
+
+                <!-- Digital Admission Pass Card -->
+                <div class="digital-pass-card pop-down-entry">
+                    <div class="pass-card-header">
+                        <div>
+                            <span style="font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.9;">Official Admission Pass</span>
+                            <h3 style="margin: 4px 0 0; color: white; font-weight: 800;" id="passStudentName">Alex Johnson</h3>
+                        </div>
+                        <div>
+                            <span class="badge" id="passStatusBadge" style="background: rgba(255, 255, 255, 0.25); backdrop-filter: blur(8px); color: white; padding: 8px 18px; border-radius: var(--radius-full); font-weight: 700; font-size: 0.9rem;">
+                                <i class="fas fa-circle-notch fa-spin" style="font-size: 0.75rem; margin-right: 6px;"></i> Under Review
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="pass-card-body">
+                        <div>
+                            <div class="pass-info-grid">
+                                <div class="pass-info-item">
+                                    <h6>Application ID</h6>
+                                    <p id="passAppId">APP-2025-00123</p>
+                                </div>
+                                <div class="pass-info-item">
+                                    <h6>Student ID</h6>
+                                    <p id="passStudentId">STU-2025-8842</p>
+                                </div>
+                                <div class="pass-info-item">
+                                    <h6>Room Category</h6>
+                                    <p id="passRoomType">Double Occupancy Standard</p>
+                                </div>
+                                <div class="pass-info-item">
+                                    <h6>Allocated Space</h6>
+                                    <p id="passAllocatedRoom" style="color: var(--primary);">Block B - Room 204 (2nd Floor)</p>
+                                </div>
+                                <div class="pass-info-item">
+                                    <h6>Submitted On</h6>
+                                    <p id="passSubmittedDate">November 25, 2025</p>
+                                </div>
+                                <div class="pass-info-item">
+                                    <h6>Official Remarks</h6>
+                                    <p id="passRemarks" style="font-size: 0.9rem; font-weight: 500; color: var(--text-secondary);">Document verification complete. Pending final warden signoff.</p>
+                                </div>
+                            </div>
+
+                            <div style="display: flex; gap: 14px; margin-top: 30px; flex-wrap: wrap;">
+                                <button class="btn btn-primary" onclick="printApplication()"><i class="fas fa-download"></i> Download Admission Slip (PDF)</button>
+                                <button class="btn btn-secondary" onclick="trackApplicationStatus()" style="color: var(--text-primary); border-color: var(--border-light);"><i class="fas fa-sync-alt"></i> Refresh Status</button>
+                            </div>
+                        </div>
+
+                        <!-- Verification QR Code Box -->
+                        <div class="pass-qr-box" onclick="openQrScanModal()" title="Click to scan & verify official QR code details">
+                            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" style="width: 130px; height: 130px; margin-bottom: 8px;">
+                                <rect width="100" height="100" fill="#ffffff" rx="6"/>
+                                <!-- Position Finder 1: Top Left -->
+                                <path fill="#1e1b4b" d="M6 6h28v28H6zM11 11v18h18V11zm5 5h8v8h-8z"/>
+                                <!-- Position Finder 2: Top Right -->
+                                <path fill="#1e1b4b" d="M66 6h28v28H66zM71 11v18h18V11zm5 5h8v8h-8z"/>
+                                <!-- Position Finder 3: Bottom Left -->
+                                <path fill="#1e1b4b" d="M6 66h28v28H6zM11 71v18h18V71zm5 5h8v8h-8z"/>
+                                <!-- Alignment Pattern -->
+                                <path fill="#4f46e5" d="M72 72h14v14H72zm3 3v8h8v-8zm2.5 2.5h3v3h-3z"/>
+                                <!-- Data Matrix Modules -->
+                                <path fill="#312e81" d="M38 8h6v6h-6zm10 0h6v6h-6zm10 0h4v6h-4zm-20 8h4v6h-4zm12 0h8v6h-8zm-12 8h8v6h-8zm12 0h4v6h-4zm-20 8h4v6h-4zm10 0h8v6h-8zm10 0h8v6h-8zm-30 8h6v4h-6zm8 0h6v4h-6zm14 0h4v4h-4zm8 0h6v4h-6zm10 0h4v4h-4zm-40 6h4v8h-4zm8 0h6v8h-6zm10 0h4v4h-4zm8 0h8v4h-8zm10 0h4v8h-4zm-40 10h6v6h-6zm10 0h4v6h-4zm10 0h6v6h-6zm10 0h4v6h-4zm-20 8h8v6h-8zm12 0h4v6h-4z"/>
+                                <!-- Center Logo Badge Overlay -->
+                                <rect x="42" y="42" width="16" height="16" rx="4" fill="#4f46e5"/>
+                                <text x="50" y="53.5" font-size="9.5" font-weight="900" fill="#ffffff" text-anchor="middle" font-family="sans-serif">H</text>
+                            </svg>
+                            <span style="font-size: 0.78rem; font-weight: 800; color: var(--text-primary); letter-spacing: 0.05em;">SECURE QR VERIFIED</span>
+                            <span style="font-size: 0.7rem; color: #10b981; font-weight: 700; margin-top: 4px; display: inline-flex; align-items: center; gap: 4px;"><i class="fas fa-qrcode"></i> CLICK TO SCAN & VERIFY</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- QR Code Security Scanner Modal -->
+    <div class="settings-modal-overlay" id="qrScanModal" onclick="closeQrScanModal()">
+        <div class="settings-modal" onclick="event.stopPropagation()" style="max-width: 460px; text-align: center;">
+            <div class="settings-header">
+                <h3><i class="fas fa-qrcode" style="color: var(--primary);"></i> QR Security Scanner Result</h3>
+                <button class="settings-close-btn" onclick="closeQrScanModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <div style="padding: 25px;">
+                <div class="qr-scan-laser" style="width: 140px; height: 140px; margin: 0 auto 20px; border-radius: 12px; border: 2px solid var(--primary); padding: 6px; background: #ffffff;">
+                    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: 100%;">
+                        <rect width="100" height="100" fill="#ffffff" rx="6"/>
+                        <path fill="#1e1b4b" d="M6 6h28v28H6zM11 11v18h18V11zm5 5h8v8h-8z"/>
+                        <path fill="#1e1b4b" d="M66 6h28v28H66zM71 11v18h18V11zm5 5h8v8h-8z"/>
+                        <path fill="#1e1b4b" d="M6 66h28v28H6zM11 71v18h18V71zm5 5h8v8h-8z"/>
+                        <path fill="#4f46e5" d="M72 72h14v14H72zm3 3v8h8v-8zm2.5 2.5h3v3h-3z"/>
+                        <path fill="#312e81" d="M38 8h6v6h-6zm10 0h6v6h-6zm10 0h4v6h-4zm-20 8h4v6h-4zm12 0h8v6h-8zm-12 8h8v6h-8zm12 0h4v6h-4zm-20 8h4v6h-4zm10 0h8v6h-8zm10 0h8v6h-8zm-30 8h6v4h-6zm8 0h6v4h-6zm14 0h4v4h-4zm8 0h6v4h-6zm10 0h4v4h-4zm-40 6h4v8h-4zm8 0h6v8h-6zm10 0h4v4h-4zm8 0h8v4h-8zm10 0h4v8h-4zm-40 10h6v6h-6zm10 0h4v6h-4zm10 0h6v6h-6zm10 0h4v6h-4zm-20 8h8v6h-8zm12 0h4v6h-4z"/>
+                        <rect x="42" y="42" width="16" height="16" rx="4" fill="#4f46e5"/>
+                        <text x="50" y="53.5" font-size="9.5" font-weight="900" fill="#ffffff" text-anchor="middle" font-family="sans-serif">H</text>
+                    </svg>
+                </div>
+                
+                <div style="background: rgba(16, 185, 129, 0.12); color: #10b981; padding: 12px; border-radius: var(--radius-md); font-weight: 700; font-size: 0.95rem; margin-bottom: 20px;">
+                    <i class="fas fa-check-circle"></i> DIGITAL RECEIPT 100% VALIDATED
+                </div>
+
+                <div style="text-align: left; background: var(--bg-main); padding: 18px; border-radius: var(--radius-md); border: 1px solid var(--border-light); font-size: 0.92rem; display: flex; flex-direction: column; gap: 8px;">
+                    <p><strong>Application ID:</strong> <span id="modalQrAppId" style="color: var(--primary); font-weight: 700;">APP-2025-00123</span></p>
+                    <p><strong>Student Name:</strong> <span id="modalQrStudent" style="font-weight: 600;">Alex Johnson</span></p>
+                    <p><strong>Security Hash:</strong> <code style="color: var(--primary-light);">SHA256-HOSTEL-8834-VERIFIED</code></p>
+                    <p><strong>Gate Pass Permission:</strong> <span style="color: #10b981; font-weight: 700;"><i class="fas fa-shield-alt"></i> APPROVED & VALIDATED</span></p>
+                </div>
+
+                <button class="btn btn-primary" onclick="closeQrScanModal()" style="width: 100%; margin-top: 20px;">
+                    <i class="fas fa-check"></i> Close Verification Result
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-building"></i> HostelAdmit</h3>
+                    <p>Providing safe, vibrant, and technology-driven student housing for academic excellence.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="status.html">Track Application</a></li>
+                        <li><a href="login.html">Student Login</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Support</h4>
+                    <p><i class="fas fa-envelope"></i> support@hosteladmit.edu</p>
+                    <p><i class="fas fa-phone"></i> +91 98765 43210</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Hostel Admission Portal. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        function quickFillStatus(query) {
+            const input = document.getElementById('applicationId');
+            if (input) {
+                input.value = query;
+                trackApplicationStatus();
+            }
+        }
+
+        function printApplication() {
+            window.print();
+        }
+
+        function openQrScanModal() {
+            const modal = document.getElementById('qrScanModal');
+            const appIdEl = document.getElementById('passAppId');
+            const studentEl = document.getElementById('passStudentName');
+            
+            if (appIdEl && document.getElementById('modalQrAppId')) {
+                document.getElementById('modalQrAppId').textContent = appIdEl.textContent;
+            }
+            if (studentEl && document.getElementById('modalQrStudent')) {
+                document.getElementById('modalQrStudent').textContent = studentEl.textContent;
+            }
+            
+            if (modal) modal.classList.add('active');
+        }
+
+        function closeQrScanModal() {
+            const modal = document.getElementById('qrScanModal');
+            if (modal) modal.classList.remove('active');
+        }
+
+        // Auto track if URL has ?application_id= query param
+        document.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const query = urlParams.get('application_id') || urlParams.get('id');
+            if (query) {
+                const input = document.getElementById('applicationId');
+                if (input) input.value = query;
+                trackApplicationStatus();
+            }
+        });
+    </script>
+</body>
+</html>

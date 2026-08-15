@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "user_id": 1,
+    "message": "Welcome to HostelAdmit! Your account has been created successfully.",
+    "is_read": false,
+    "created_at": "2025-11-30 06:13:50"
+  },
+  {
+    "id": 2,
+    "user_id": 1,
+    "message": "Your hostel application has been submitted and is under review.",
+    "is_read": false,
+    "created_at": "2025-11-30 06:13:50"
+  },
+  {
+    "id": 3,
+    "user_id": 1,
+    "message": "Your hostel application has been submitted successfully.",
+    "is_read": false,
+    "created_at": "2025-11-30 07:33:47"
+  },
+  {
+    "id": 4,
+    "user_id": 1,
+    "message": "Your hostel application has been Approved. You have been assigned a Double room.",
+    "is_read": false,
+    "created_at": "2025-11-30 07:34:19"
+  },
+  {
+    "id": 5,
+    "user_id": 1,
+    "message": "Your hostel application has been Approved. You have been assigned a Double room.",
+    "is_read": false,
+    "created_at": "2025-12-03 03:29:47"
+  },
+  {
+    "id": 6,
+    "user_id": 1,
+    "message": "Your hostel application has been submitted successfully.",
+    "is_read": false,
+    "created_at": "2025-12-03 17:21:14"
+  },
+  {
+    "id": 7,
+    "user_id": 1,
+    "message": "Your hostel application has been Approved. You have been assigned a Single room.",
+    "is_read": false,
+    "created_at": "2025-12-04 08:41:06"
+  },
+  {
+    "id": 8,
+    "user_id": 1,
+    "message": "Your hostel application has been Approved. You have been assigned a Single room.",
+    "is_read": false,
+    "created_at": "2025-12-04 08:41:20"
+  },
+  {
+    "id": 9,
+    "user_id": 1,
+    "message": "Your hostel application has been Approved. You have been assigned a Single room.",
+    "is_read": false,
+    "created_at": "2025-12-04 08:41:29"
+  },
+  {
+    "id": 10,
+    "user_id": 1,
+    "message": "Your hostel application has been Approved. You have been assigned a Single room.",
+    "is_read": false,
+    "created_at": "2025-12-05 03:17:42"
+  },
+  {
+    "id": 11,
+    "user_id": 1,
+    "message": "Your hostel application has been Approved. You have been assigned a Single room.",
+    "is_read": false,
+    "created_at": "2025-12-05 06:39:19"
+  },
+  {
+    "id": 12,
+    "user_id": 3,
+    "message": "Your hostel application has been submitted successfully.",
+    "is_read": false,
+    "created_at": "2025-12-05 06:42:30"
+  },
+  {
+    "id": 13,
+    "user_id": 3,
+    "message": "Your hostel application has been Approved. You have been assigned a Single room.",
+    "is_read": false,
+    "created_at": "2025-12-05 06:44:36"
+  },
+  {
+    "id": 14,
+    "user_id": 4,
+    "message": "Your hostel application has been submitted successfully.",
+    "is_read": false,
+    "created_at": "2025-12-05 07:00:05"
+  },
+  {
+    "id": 15,
+    "user_id": 4,
+    "message": "Your hostel application has been Approved. You have been assigned a Double room.",
+    "is_read": false,
+    "created_at": "2025-12-06 04:29:32"
+  },
+  {
+    "id": 16,
+    "user_id": 4,
+    "message": "Your hostel application has been Approved. You have been assigned a Double room.",
+    "is_read": false,
+    "created_at": "2025-12-07 18:55:44"
+  },
+  {
+    "id": 17,
+    "user_id": 4,
+    "message": "Your hostel application has been Approved. You have been assigned a Double room.",
+    "is_read": false,
+    "created_at": "2025-12-07 19:03:04"
+  },
+  {
+    "id": 18,
+    "user_id": 7,
+    "message": "Welcome to the Hostel Admission Portal, Test Node Student! You can now submit your hostel room application.",
+    "is_read": false,
+    "created_at": "2026-08-15T06:20:59.300Z"
+  },
+  {
+    "id": 19,
+    "user_id": 7,
+    "message": "Your hostel application (ID: APP-2025-006) has been submitted successfully and is currently Under Review.",
+    "is_read": false,
+    "created_at": "2026-08-15T06:20:59.389Z"
+  },
+  {
+    "id": 20,
+    "user_id": 7,
+    "message": "Update on application APP-2025-006: Status changed to \"Approved\". Remarks: Verified by test suite",
+    "is_read": false,
+    "created_at": "2026-08-15T06:20:59.395Z"
+  }
+]

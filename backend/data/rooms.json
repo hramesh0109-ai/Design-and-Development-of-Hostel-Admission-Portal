@@ -1,0 +1,10 @@
+{
+  "boys": {
+    "total": 1000,
+    "available": 43
+  },
+  "girls": {
+    "total": 80,
+    "available": 32
+  }
+}

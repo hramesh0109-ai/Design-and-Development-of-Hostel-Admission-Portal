@@ -1,0 +1,9 @@
+[
+  {
+    "id": 1,
+    "username": "admin",
+    "password": "$2a$10$oaO2wRVCwQcjgbPplGV5A.6AiKJW9p.O8UCkPOUrR9FmgjJem13LK",
+    "email": "admin@hosteladmit.edu",
+    "created_at": "2025-01-01T00:00:00.000Z"
+  }
+]
